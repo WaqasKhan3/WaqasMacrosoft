@@ -1,0 +1,21 @@
+
+### 3. config/config.py
+```python
+import os
+
+class Config:
+    # SauceDemo Configuration
+    SAUCE_URL = os.getenv('SAUCE_URL', 'https://www.saucedemo.com/')
+    SAUCE_USERNAME = os.getenv('SAUCE_USERNAME', 'standard_user')
+    SAUCE_PASSWORD = os.getenv('SAUCE_PASSWORD', 'secret_sauce')
+    
+    # ReqRes API Configuration
+    REQRES_URL = os.getenv('REQRES_URL', 'https://reqres.in/api')
+    
+    # Browser Configuration
+    BROWSER = os.getenv('BROWSER', 'chrome')
+    HEADLESS = os.getenv('HEADLESS', 'False').lower() == 'true'
+    TIMEOUT = int(os.getenv('TIMEOUT', '10'))
+    
+    # Test Configuration
+    IMPLICIT_WAIT = int(os.getenv('IMPLICIT_WAIT', '5'))
